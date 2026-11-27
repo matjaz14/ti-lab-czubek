@@ -11,8 +11,20 @@ function odpowiedz(int $kod, array $dane): void
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-    $uslugi = $pdo->query('SELECT id, nazwa, cena, popularnosc FROM uslugi ORDER BY cena')->fetchAll();
-    odpowiedz(200, $uslugi);
+    $max = trim($_GET['max'] ?? '');
+    $sql = 'SELECT id, nazwa, cena, popularnosc FROM uslugi';
+
+    if ($max === '') {
+        $z = $pdo->query($sql . ' ORDER BY cena');
+    } else {
+        if (!ctype_digit($max) || strlen($max) > 9) {
+            odpowiedz(400, ['blad' => 'Parametr max musi być liczbą całkowitą.']);
+        }
+        $z = $pdo->prepare($sql . ' WHERE cena <= :max ORDER BY cena');
+        $z->execute(['max' => (int) $max]);
+    }
+
+    odpowiedz(200, $z->fetchAll());
 }
 
 header('Allow: GET');
