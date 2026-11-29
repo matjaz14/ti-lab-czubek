@@ -47,6 +47,7 @@ $uslugi = $pdo->query('SELECT id, nazwa, cena FROM uslugi ORDER BY nazwa')->fetc
     href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
     integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
     crossorigin="anonymous">
+  <script src="admin.js" defer></script>
 </head>
 <body class="bg-light">
   <nav class="navbar navbar-expand navbar-dark bg-dark mb-4">
@@ -70,6 +71,8 @@ $uslugi = $pdo->query('SELECT id, nazwa, cena FROM uslugi ORDER BY nazwa')->fetc
       <div class="alert alert-danger"><?= htmlspecialchars($blad) ?></div>
     <?php endif; ?>
 
+    <div id="komunikat" role="status"></div>
+
     <div class="row g-4">
       <div class="col-lg-8">
         <table class="table table-striped align-middle">
@@ -80,7 +83,7 @@ $uslugi = $pdo->query('SELECT id, nazwa, cena FROM uslugi ORDER BY nazwa')->fetc
               <th scope="col"></th>
             </tr>
           </thead>
-          <tbody>
+          <tbody id="tabela-uslug">
             <?php foreach ($uslugi as $usluga): ?>
               <tr>
                 <td><?= htmlspecialchars($usluga['nazwa']) ?></td>
@@ -100,7 +103,7 @@ $uslugi = $pdo->query('SELECT id, nazwa, cena FROM uslugi ORDER BY nazwa')->fetc
 
       <div class="col-lg-4">
         <h2 class="h5">Dodaj usługę</h2>
-        <form method="post">
+        <form method="post" id="formularz-dodaj">
           <input type="hidden" name="akcja" value="dodaj">
           <div class="mb-3">
             <label for="nazwa" class="form-label">Nazwa</label>
