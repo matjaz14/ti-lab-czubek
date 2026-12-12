@@ -1,0 +1,426 @@
+:root,
+[data-bs-theme="light"] {
+  color-scheme: light;
+
+  /* Paleta B: grafit + pomarańcz (tryb jasny) */
+  --sz-bg: #f4f4f2;
+  --sz-surface: #ffffff;
+  --sz-surface-alt: #ececea;
+  --sz-surface-tint: #fff1e6;
+  --sz-text: #17181a;
+  --sz-muted: #5a5d62;
+  --sz-border: #dcdcd8;
+  --sz-input-border: #8a8d92;
+
+  /* Akcent jako wypełnienie: zawsze z ciemnym tekstem */
+  --sz-primary: #f17c28;
+  --sz-primary-hover: #f49552;
+  --sz-on-primary: #17181a;
+
+  --sz-accent: #f17c28;
+  --sz-on-accent: #17181a;
+
+  /* Akcent jako tekst (linki): ciemniejszy odcień */
+  --sz-link: #b83c06;
+  --sz-link-hover: #8f2d03;
+
+  --sz-danger: #b42318;
+  --sz-danger-bg: #fdecea;
+
+  --sz-header-bg: #17181a;
+  --sz-header-text: #f4f4f2;
+  --sz-header-muted: #b7b9be;
+  --sz-header-border: #2e3033;
+
+  --sz-focus: #17181a;
+  --sz-focus-on-dark: #ff9a4d;
+  --sz-logo-accent: #f17c28;
+
+  --sz-shadow-sm: 0 2px 8px rgb(23 24 26 / 0.06);
+  --sz-shadow-md: 0 8px 24px rgb(23 24 26 / 0.10);
+
+  --bs-body-font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bs-body-bg: var(--sz-bg);
+  --bs-body-color: var(--sz-text);
+  --bs-secondary-color: var(--sz-muted);
+  --bs-tertiary-bg: var(--sz-surface-alt);
+  --bs-border-color: var(--sz-border);
+  --bs-primary: #f17c28;
+  --bs-primary-rgb: 241, 124, 40;
+  --bs-link-color: #b83c06;
+  --bs-link-color-rgb: 184, 60, 6;
+  --bs-link-hover-color: #8f2d03;
+  --bs-link-hover-color-rgb: 143, 45, 3;
+  --bs-card-bg: var(--sz-surface);
+  --bs-card-border-color: var(--sz-border);
+  --bs-focus-ring-color: rgb(241 124 40 / 0.35);
+}
+
+[data-bs-theme="dark"] {
+  color-scheme: dark;
+
+  /* Paleta B: grafit + pomarańcz (tryb ciemny) */
+  --sz-bg: #111214;
+  --sz-surface: #1a1b1e;
+  --sz-surface-alt: #222427;
+  --sz-surface-tint: #2b1e14;
+  --sz-text: #ecece9;
+  --sz-muted: #a9abb0;
+  --sz-border: #303236;
+  --sz-input-border: #7c7f85;
+
+  --sz-primary: #f38c3f;
+  --sz-primary-hover: #f5a266;
+  --sz-on-primary: #17181a;
+
+  --sz-accent: #f38c3f;
+  --sz-on-accent: #17181a;
+
+  --sz-link: #ff9a4d;
+  --sz-link-hover: #ffb36f;
+
+  --sz-danger: #f87171;
+  --sz-danger-bg: #2a1717;
+
+  --sz-header-bg: #0b0b0c;
+  --sz-header-text: #ecece9;
+  --sz-header-muted: #a9abb0;
+  --sz-header-border: #2a2c2f;
+
+  --sz-focus: #ff9a4d;
+  --sz-focus-on-dark: #ff9a4d;
+  --sz-logo-accent: #f38c3f;
+
+  --sz-shadow-sm: 0 2px 10px rgb(0 0 0 / 0.35);
+  --sz-shadow-md: 0 10px 28px rgb(0 0 0 / 0.45);
+
+  --bs-body-bg: var(--sz-bg);
+  --bs-body-color: var(--sz-text);
+  --bs-secondary-color: var(--sz-muted);
+  --bs-tertiary-bg: var(--sz-surface-alt);
+  --bs-border-color: var(--sz-border);
+  --bs-primary: #f38c3f;
+  --bs-primary-rgb: 243, 140, 63;
+  --bs-link-color: #ff9a4d;
+  --bs-link-color-rgb: 255, 154, 77;
+  --bs-link-hover-color: #ffb36f;
+  --bs-link-hover-color-rgb: 255, 179, 111;
+  --bs-card-bg: var(--sz-surface);
+  --bs-card-border-color: var(--sz-border);
+  --bs-focus-ring-color: rgb(255 154 77 / 0.35);
+}
+
+body {
+  min-height: 100vh;
+}
+
+h1, h2, h3 {
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--sz-focus);
+  outline-offset: 2px;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 1050;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  background: var(--sz-accent);
+  color: var(--sz-on-accent);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--sz-shadow-md);
+}
+
+.skip-link:focus {
+  top: 1rem;
+  outline: 3px solid var(--sz-text);
+  outline-offset: 2px;
+}
+
+/* Pasek nawigacji spójny ze stroną główną */
+.navbar-szprycha {
+  background-color: var(--sz-header-bg);
+  border-bottom: 1px solid var(--sz-header-border);
+  box-shadow: var(--sz-shadow-sm);
+}
+
+.navbar-szprycha .navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--sz-header-text);
+}
+
+/* Ciche oznaczenie miejsca (jedyne słowo "panel" w całym widoku) */
+.navbar-szprycha .navbar-brand__label {
+  margin-left: 0.15rem;
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--sz-header-border);
+  color: var(--sz-header-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.navbar-szprycha .nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.85rem;
+  border-radius: 8px;
+  color: var(--sz-header-text);
+  font-weight: 600;
+}
+
+.navbar-szprycha .nav-link:hover {
+  background-color: rgb(255 255 255 / 0.1);
+  color: var(--sz-header-text);
+}
+
+.navbar-szprycha a:focus-visible,
+.navbar-szprycha button:focus-visible {
+  outline-color: var(--sz-focus-on-dark);
+}
+
+/* Logo SVG */
+.logo__svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.logo__accent {
+  stroke: var(--sz-logo-accent);
+}
+
+/* Przycisk zmiany motywu */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem;
+  border: 1px solid var(--sz-header-border);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.08);
+  color: var(--sz-header-text);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: rgb(255 255 255 / 0.16);
+  border-color: var(--sz-logo-accent);
+}
+
+.theme-toggle--surface {
+  background: var(--sz-surface);
+  color: var(--sz-text);
+  border-color: var(--sz-input-border);
+}
+
+.theme-toggle--surface:hover {
+  background: var(--sz-surface-alt);
+  border-color: var(--sz-text);
+}
+
+.theme-toggle__icon--sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle__icon--sun {
+  display: block;
+}
+
+[data-theme="dark"] .theme-toggle__icon--moon {
+  display: none;
+}
+
+/* Karty i tabela */
+.card-szprycha {
+  border-radius: 16px;
+  border: 1px solid var(--sz-border);
+  background: var(--sz-surface);
+  box-shadow: var(--sz-shadow-md);
+}
+
+.table {
+  --bs-table-bg: var(--sz-surface);
+  --bs-table-striped-bg: var(--sz-surface-alt);
+  --bs-table-border-color: var(--sz-border);
+  margin-bottom: 0;
+}
+
+.table-dark {
+  --bs-table-bg: var(--sz-header-bg);
+  --bs-table-color: var(--sz-header-text);
+  --bs-table-border-color: var(--sz-header-border);
+}
+
+/* Pola i przyciski */
+.form-control {
+  min-height: 44px;
+  border: 1.5px solid var(--sz-input-border);
+  background-color: var(--sz-bg);
+  color: var(--sz-text);
+}
+
+.form-control:focus {
+  border-color: var(--sz-focus);
+  background-color: var(--sz-surface);
+  color: var(--sz-text);
+  box-shadow: 0 0 0 0.2rem var(--bs-focus-ring-color);
+}
+
+.btn-primary {
+  --bs-btn-color: var(--sz-on-primary);
+  --bs-btn-bg: var(--sz-primary);
+  --bs-btn-border-color: var(--sz-primary);
+  --bs-btn-hover-color: var(--sz-on-primary);
+  --bs-btn-hover-bg: var(--sz-primary-hover);
+  --bs-btn-hover-border-color: var(--sz-primary-hover);
+  --bs-btn-active-color: var(--sz-on-primary);
+  --bs-btn-active-bg: var(--sz-primary-hover);
+  --bs-btn-active-border-color: var(--sz-primary-hover);
+  --bs-btn-disabled-color: var(--sz-on-primary);
+  --bs-btn-disabled-bg: var(--sz-primary);
+  --bs-btn-disabled-border-color: var(--sz-primary);
+  min-height: 44px;
+  font-weight: 700;
+}
+
+.btn-outline-danger {
+  --bs-btn-color: #b42318;
+  --bs-btn-border-color: #b42318;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #b42318;
+  --bs-btn-hover-border-color: #b42318;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #b42318;
+  --bs-btn-active-border-color: #b42318;
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 0.85rem;
+  font-weight: 600;
+}
+
+[data-bs-theme="dark"] .btn-outline-danger {
+  --bs-btn-color: #f87171;
+  --bs-btn-border-color: #f87171;
+  --bs-btn-hover-color: #111214;
+  --bs-btn-hover-bg: #f87171;
+  --bs-btn-hover-border-color: #f87171;
+  --bs-btn-active-color: #111214;
+  --bs-btn-active-bg: #f87171;
+  --bs-btn-active-border-color: #f87171;
+}
+
+/* Przycisk drugorzędny (Edytuj, Anuluj): neutralny, z pomarańczową poświatą po najechaniu */
+.btn-outline-secondary {
+  --bs-btn-color: var(--sz-text);
+  --bs-btn-border-color: var(--sz-input-border);
+  --bs-btn-hover-color: var(--sz-text);
+  --bs-btn-hover-bg: var(--sz-surface-tint);
+  --bs-btn-hover-border-color: var(--sz-text);
+  --bs-btn-active-color: var(--sz-text);
+  --bs-btn-active-bg: var(--sz-surface-tint);
+  --bs-btn-active-border-color: var(--sz-text);
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 0.85rem;
+  font-weight: 600;
+}
+
+/* Komunikaty: własna paleta zamiast domyślnych kolorów Bootstrapa.
+   Znaczenie niesie nie tylko kolor, ale też lewa krawędź i znak na początku. */
+.alert {
+  --bs-alert-color: var(--sz-text);
+  --bs-alert-bg: var(--sz-surface);
+  --bs-alert-border-color: var(--sz-border);
+  --bs-alert-link-color: var(--sz-link);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  border-left-width: 4px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.alert::before {
+  flex: none;
+  font-weight: 800;
+}
+
+.alert-success {
+  --bs-alert-bg: var(--sz-surface-tint);
+  border-left-color: var(--sz-accent);
+}
+
+.alert-success::before {
+  content: "✓";
+  content: "✓" / "";
+  color: var(--sz-link);
+}
+
+.alert-danger {
+  --bs-alert-bg: var(--sz-danger-bg);
+  border-left-color: var(--sz-danger);
+}
+
+.alert-danger::before {
+  content: "!";
+  content: "!" / "";
+  color: var(--sz-danger);
+}
+
+.alert-warning {
+  --bs-alert-bg: var(--sz-surface-alt);
+  border-left-color: var(--sz-text);
+}
+
+.alert-warning::before {
+  content: "!";
+  content: "!" / "";
+  color: var(--sz-text);
+}
+
+/* Strona logowania */
+.login-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-topbar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 1rem 1.25rem 0;
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  color: var(--sz-text);
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}

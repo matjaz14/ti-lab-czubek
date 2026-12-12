@@ -15,6 +15,14 @@ function ukryjInput(nazwa, wartosc) {
     return pole;
 }
 
+// tekst tylko dla czytników ekranu: "Edytuj usługę X" zamiast samego "Edytuj"
+function opisDlaCzytnika(nazwaUslugi) {
+    const opis = document.createElement('span');
+    opis.className = 'visually-hidden';
+    opis.textContent = ' usługę ' + nazwaUslugi;
+    return opis;
+}
+
 function dopiszWiersz(usluga) {
     const wiersz = document.createElement('tr');
 
@@ -28,23 +36,32 @@ function dopiszWiersz(usluga) {
     const komorkaAkcje = document.createElement('td');
     komorkaAkcje.className = 'text-end';
 
+    const akcje = document.createElement('div');
+    akcje.className = 'd-inline-flex gap-2';
+
+    const linkEdytuj = document.createElement('a');
+    linkEdytuj.className = 'btn btn-sm btn-outline-secondary';
+    linkEdytuj.href = 'edytuj.php?id=' + encodeURIComponent(usluga.id);
+    linkEdytuj.append('Edytuj', opisDlaCzytnika(usluga.nazwa));
+
     const formUsun = document.createElement('form');
     formUsun.method = 'post';
     formUsun.className = 'd-inline';
 
     const przyciskUsun = document.createElement('button');
     przyciskUsun.className = 'btn btn-sm btn-outline-danger';
-    przyciskUsun.textContent = 'Usuń';
+    przyciskUsun.append('Usuń', opisDlaCzytnika(usluga.nazwa));
 
     formUsun.append(ukryjInput('akcja', 'usun'), ukryjInput('id', usluga.id), przyciskUsun);
-    komorkaAkcje.append(formUsun);
+    akcje.append(linkEdytuj, formUsun);
+    komorkaAkcje.append(akcje);
 
     wiersz.append(komorkaNazwa, komorkaCena, komorkaAkcje);
     tabela.append(wiersz);
 }
 
 formularz.addEventListener('submit', async function (event) {
-    event.preventDefault();                       
+    event.preventDefault();                       // zatrzymaj zwykłe wysłanie formularza
 
     const nazwa = formularz.elements.nazwa.value.trim();
     const cena = Number(formularz.elements.cena.value);
